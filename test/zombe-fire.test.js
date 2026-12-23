@@ -1,0 +1,32 @@
+const {test} = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+
+test('phone fire holds only for its pointer and prevents selection', () => {
+  const source = fs.readFileSync(require.resolve('../zombe.js'), 'utf8').split('function sound(type)')[0];
+  const handlers = {};
+  const button = {addEventListener:(name, fn) => handlers[name] = fn, setPointerCapture:id => {button.captured = id;}};
+  const style = {};
+  const canvas = {width:960,height:600,getContext:()=>({})};
+  const document = {querySelector:selector => selector === '#game' ? canvas : {append(){}},createElement:tag => tag === 'button' ? button : style,head:{append(){}}};
+  const context = {document,window:{addEventListener(){}},Math};
+  vm.createContext(context);
+  vm.runInContext(source + '\nthis.fireState = () => ({held:fireHeld,pointer:firePointer});', context);
+  assert.match(style.textContent, /-webkit-user-select:none/);
+  assert.match(style.textContent, /-webkit-touch-callout:none/);
+  let prevented = false;
+  handlers.pointermove({pointerId:1,preventDefault(){prevented=true;}});
+  assert.equal(context.fireState().held,false);
+  handlers.pointerdown({pointerId:1,preventDefault(){prevented=true;}});
+  assert.equal(prevented,true);
+  assert.equal(context.fireState().held,true);
+  assert.equal(button.captured,1);
+  handlers.pointerup({pointerId:2});
+  assert.equal(context.fireState().held,true);
+  handlers.pointerup({pointerId:1});
+  assert.equal(context.fireState().held,false);
+  prevented=false;
+  handlers.contextmenu({preventDefault(){prevented=true;}});
+  assert.equal(prevented,true);
+});

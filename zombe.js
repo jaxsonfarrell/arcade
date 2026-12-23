@@ -1,7 +1,7 @@
 const canvas = document.querySelector('#game');
 const ctx = canvas.getContext('2d');
 const W = canvas.width, H = canvas.height;
-const input = {}; let touchMove = { x: 0, y: 0 }, aiming = { x: W / 2, y: H / 2 }, shooting = false, started = false, paused = false, last = 0, messageTimer;
+const input = {}; let touchMove = { x: 0, y: 0 }, aiming = { x: W / 2, y: H / 2 }, shooting = false, fireHeld = false, firePointer = null, started = false, paused = false, last = 0, messageTimer;
 let audioContext;
 const player = { x: W / 2, y: H / 2, r: 16, health: 100, gun: 1, shotCooldown: 0, invincible: 0 };
 let wave = 1, zombies = [], bullets = [], sparks = [], drop = null, waveEnding = false;
@@ -10,11 +10,30 @@ const fireButton = document.createElement('button');
 fireButton.className = 'phone-fire'; fireButton.type = 'button'; fireButton.textContent = 'FIRE!';
 document.querySelector('.game-shell').append(fireButton);
 const phoneStyle = document.createElement('style');
-phoneStyle.textContent = `.phone-fire{display:none;position:fixed;right:22px;bottom:28px;z-index:40;width:104px;height:104px;border:4px solid #fff7;border-radius:50%;background:#ff5f59;color:#fff;font:900 19px Nunito;box-shadow:0 8px 20px #0008;touch-action:none}.phone-fire:active{scale:.92;background:#ffb057}@media(max-width:900px){.phone-fire{display:block}}`;
+phoneStyle.textContent = `.phone-fire{display:none;position:fixed;right:22px;bottom:28px;z-index:40;width:104px;height:104px;border:4px solid #fff7;border-radius:50%;background:#ff5f59;color:#fff;font:900 19px Nunito;box-shadow:0 8px 20px #0008;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}.phone-fire:active{scale:.92;background:#ffb057}@media(max-width:900px){.phone-fire{display:block}}`;
 document.head.append(phoneStyle);
 function aimNearest(){const target=zombies.slice().sort((a,b)=>Math.hypot(a.x-player.x,a.y-player.y)-Math.hypot(b.x-player.x,b.y-player.y))[0];if(target)aiming={x:target.x,y:target.y};}
-for(const event of ['pointerdown','pointermove'])fireButton.addEventListener(event,e=>{e.preventDefault();aimNearest();shooting=true});
-for(const event of ['pointerup','pointercancel','pointerleave'])fireButton.addEventListener(event,()=>shooting=false);
+fireButton.addEventListener('pointerdown', e => {
+  if (firePointer !== null) return;
+  e.preventDefault();
+  firePointer = e.pointerId;
+  fireHeld = true;
+  aimNearest();
+  if (fireButton.setPointerCapture) fireButton.setPointerCapture(e.pointerId);
+});
+fireButton.addEventListener('pointermove', e => {
+  if (e.pointerId !== firePointer) return;
+  e.preventDefault();
+  aimNearest();
+});
+function releaseFire(e) {
+  if (e.pointerId !== firePointer) return;
+  firePointer = null;
+  fireHeld = false;
+}
+for (const event of ['pointerup','pointercancel','lostpointercapture']) fireButton.addEventListener(event, releaseFire);
+for (const event of ['contextmenu','selectstart']) fireButton.addEventListener(event, e => e.preventDefault());
+window.addEventListener('blur', () => { firePointer = null; fireHeld = false; });
 
 function sound(type) {
   // Browsers allow this only after the player presses Start, which keeps the game quiet until it is played.
@@ -37,7 +56,7 @@ function showMessage(html, duration = 1200) { ui.message.innerHTML = html; ui.me
 function updateHUD() { ui.wave.innerHTML = `${wave} <i>/ 20</i>`; ui.health.textContent = `${Math.max(0, Math.ceil(player.health))} / 100`; ui.healthBar.style.width = `${Math.max(0, player.health)}%`; ui.gun.textContent = `LV. ${player.gun}`; }
 function spawnWave() { zombies = []; bullets = []; drop = null; waveEnding = false; const count = Math.min(4 + wave * 2, 28); for (let i = 0; i < count; i++) spawnZombie(i === count - 1); showMessage(`WAVE ${wave}<br><small>${count} ZOMBES INCOMING</small>`, 1500); sound('wave'); updateHUD(); }
 function spawnZombie(golden) { const edge = Math.floor(Math.random() * 4); const pad = 35; let x, y; if(edge === 0){x=-pad;y=Math.random()*H}else if(edge===1){x=W+pad;y=Math.random()*H}else if(edge===2){x=Math.random()*W;y=-pad}else{x=Math.random()*W;y=H+pad} const hp = 2 + Math.floor(wave * .7); zombies.push({x,y,r: golden ? 22 : 17 + Math.random()*5,hp: golden ? hp * 1.35 : hp,speed: 25 + wave * 3 + Math.random()*16,golden,hit:0}); }
-function shoot() { if (!(shooting || input[' ']) || player.shotCooldown > 0 || !started || paused || waveEnding) return; const dx=aiming.x-player.x, dy=aiming.y-player.y, len=Math.hypot(dx,dy)||1; player.shotCooldown=Math.max(.10,.29-player.gun*.008); bullets.push({x:player.x,y:player.y,vx:dx/len*(420+player.gun*9),vy:dy/len*(420+player.gun*9),damage:1+Math.floor(player.gun/3),life:1}); sound('shoot'); }
+function shoot() { if (!(shooting || fireHeld || input[' ']) || player.shotCooldown > 0 || !started || paused || waveEnding) return; const dx=aiming.x-player.x, dy=aiming.y-player.y, len=Math.hypot(dx,dy)||1; player.shotCooldown=Math.max(.10,.29-player.gun*.008); bullets.push({x:player.x,y:player.y,vx:dx/len*(420+player.gun*9),vy:dy/len*(420+player.gun*9),damage:1+Math.floor(player.gun/3),life:1}); sound('shoot'); }
 function burst(x,y,color,count=8){for(let i=0;i<count;i++){const a=Math.random()*Math.PI*2,s=35+Math.random()*110;sparks.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:.35+Math.random()*.25,color})}}
 function finishWave() { if(waveEnding) return; waveEnding=true; sound('wave'); if(wave===20){showMessage('YOU SURVIVED!<br><small>ZOMBE MASTER</small>',5000); started=false; setTimeout(()=>{ui.overlay.classList.remove('hidden'); document.querySelector('#start').textContent='Play again →';},2000); return;} wave++; setTimeout(spawnWave,1000); }
 function update(dt) { if(!started||paused)return; const speed=175; let dx=(input.d||input.arrowright?1:0)-(input.a||input.arrowleft?1:0)+touchMove.x,dy=(input.s||input.arrowdown?1:0)-(input.w||input.arrowup?1:0)+touchMove.y; const l=Math.hypot(dx,dy)||1; player.x=Math.max(player.r,Math.min(W-player.r,player.x+dx/l*speed*dt));player.y=Math.max(player.r,Math.min(H-player.r,player.y+dy/l*speed*dt));player.shotCooldown-=dt;player.invincible-=dt;shoot();
