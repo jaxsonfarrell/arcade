@@ -1,4 +1,7 @@
 (() => {
+  const accountScript = document.createElement('script');
+  accountScript.src = 'account.js';
+  document.head.append(accountScript);
   const copyright = document.createElement('footer');
   copyright.className = 'arcade-copyright';
   copyright.textContent = '© 2026 Jaxson’s Arcade · All rights reserved';
