@@ -19,7 +19,7 @@ test('a collision costs one try and the third restarts level one', () => {
   vm.runInContext("running=true;level=3;score=55;bunny.x=100;bunny.y=550;hazards=[{x:100,y:550,w:50,h:35,s:0}];logs=[];",context);
   vm.runInContext('update(0);update(0);',context);
   assert.equal(vm.runInContext('lives',context),2);
-  assert.equal(elements.get('#lives').textContent,'2 / 3');
+  assert.equal(elements.get('#lives').textContent,2);
   vm.runInContext('hazards=[];bunny.x=0;bunny.y=0;targetHome=4;update(0);',context);
   assert.equal(vm.runInContext('lives',context),1);
   vm.runInContext('hit();',context);
@@ -30,4 +30,10 @@ test('a collision costs one try and the third restarts level one', () => {
   assert.equal(vm.runInContext('level',context),1);
   assert.equal(vm.runInContext('score',context),0);
   assert.equal(vm.runInContext('running',context),true);
+  vm.runInContext('lives=1;level=1;bunny.x=0;bunny.y=0;targetHome=0;hazards=[];logs=[];update(0);update(0);',context);
+  assert.equal(vm.runInContext('level',context),2);
+  assert.equal(vm.runInContext('lives',context),4);
+  assert.equal(elements.get('#lives').textContent,4);
+  vm.runInContext('running=true;level=5;lives=2;bunny.x=0;bunny.y=0;targetHome=0;update(0);',context);
+  assert.equal(vm.runInContext('lives',context),2);
 });
