@@ -1,0 +1,4 @@
+/* Simple card reveal: reliable in every browser, including the in-app preview. */
+.card .back { display: none; transform: none; }
+.card.flipped .front, .card.matched .front { display: none; }
+.card.flipped .back, .card.matched .back { display: grid; }

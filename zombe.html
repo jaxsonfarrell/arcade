@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101522" /><title>Zombe — Jaxson's Arcade</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="zombe.css" />
+  </head>
+  <body>
+    <header><a href="index.html" class="back">← Arcade</a><div class="logo"><span>🧟</span> ZOMBE</div><button id="pause" aria-label="Pause game">Ⅱ</button></header>
+    <main>
+      <section class="hud" aria-label="Game status">
+        <div class="stat level"><small>WAVE</small><strong id="wave">1 <i>/ 20</i></strong></div>
+        <div class="health"><div class="health-label"><span>HEALTH</span><b id="healthText">100 / 100</b></div><div class="health-track"><div id="healthBar"></div></div></div>
+        <div class="stat gun"><small>BLASTER</small><strong id="gun">LV. 1</strong></div>
+      </section>
+      <section class="game-shell"><canvas id="game" width="960" height="600" aria-label="Zombe game"></canvas><div class="crosshair" id="crosshair">+</div>
+        <div class="instructions" id="instructions"><div class="zombe-title">ZOMBE</div><h1>Survive all 20 waves.</h1><p>Use <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or the arrow keys to move.<br>Point and click to blast zombees.</p><p class="loot">★ Defeat the glowing zombe each wave to grab the next blaster.</p><button id="start">Start survival <span>→</span></button></div>
+        <div class="wave-message" id="waveMessage"></div>
+      </section>
+      <p class="mobile-tip">On a phone: drag on the left side to move, and tap/hold on the right side to blast.</p>
+    </main>
+    <script src="zombe.js"></script>
+    <script src="dpad.js?v=5"></script>
+    <script src="gate.js"></script>
+  </body>
+</html>

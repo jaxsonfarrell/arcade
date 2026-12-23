@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1021" />
+    <title>Jaxson's Arcade</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="glow glow-one"></div><div class="glow glow-two"></div>
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Jaxson's Arcade home"><span class="brand-mark">J</span><span>Jaxson's<br><b>Arcade</b></span></a>
+      <nav aria-label="Main navigation">
+        <a class="active" href="#home">Discover</a><a href="#games">Games</a><a href="#create">Create</a>
+      </nav>
+      <button class="profile" type="button" aria-label="Open player profile"><span class="avatar">J</span><span class="profile-copy">Level <b id="level">1</b></span></button>
+    </header>
+
+    <main id="home">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">THE CLUBHOUSE IS OPEN</p>
+          <h1>Jump in.<br><span>Play anything.</span></h1>
+          <p class="hero-text">A growing collection of tiny worlds, built one awesome idea at a time.</p>
+          <div class="hero-actions"><a class="button primary" href="#games">Explore games <span>→</span></a><button class="button ghost" id="surpriseButton" type="button">✦ Surprise me</button></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="island"><div class="tree tree-a"></div><div class="tree tree-b"></div><div class="flag">J</div><div class="path"></div><div class="crystal c1"></div><div class="crystal c2"></div></div>
+          <span class="float-icon rocket">🚀</span><span class="float-icon controller">🎮</span><span class="float-icon star">✦</span>
+        </div>
+      </section>
+
+      <section class="section" id="games">
+        <div class="section-heading"><div><p class="eyebrow">READY, SET, GO</p><h2>Featured worlds</h2></div><button class="text-button" type="button" id="viewAll">View all games <span>→</span></button></div>
+        <div class="games-grid" id="gamesGrid"></div>
+      </section>
+
+      <section class="create-card" id="create">
+        <div class="create-icon">💡</div>
+        <div><p class="eyebrow">JAXSON'S DESIGN LAB</p><h2>Got an idea for a game?</h2><p>Every great world starts with a wild idea. Pick a game concept and we'll build it next.</p></div>
+        <button class="button primary" type="button" id="ideaButton">Add an idea <span>+</span></button>
+      </section>
+    </main>
+
+    <dialog id="ideaDialog">
+      <form method="dialog" class="idea-form">
+        <button class="close" value="cancel" aria-label="Close">×</button>
+        <p class="eyebrow">DESIGN LAB</p><h2>What should we build?</h2>
+        <p>Write Jaxson's next big game idea.</p>
+        <label>Game name<input id="ideaName" required maxlength="32" placeholder="e.g. Dino Pizza Dash" /></label>
+        <label>What happens in it?<textarea id="ideaDetails" maxlength="160" placeholder="Race dinosaurs, make pizza, find treasure..." ></textarea></label>
+        <button class="button primary" value="default">Save this idea <span>→</span></button>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="app.js"></script>
+    <script src="gate.js"></script>
+  </body>
+</html>

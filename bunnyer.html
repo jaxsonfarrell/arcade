@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#315f39" /><title>Bunnyer — Jaxson's Arcade</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="bunnyer.css" />
+  </head>
+  <body>
+    <header><a class="back" href="index.html">← Arcade</a><div class="logo">🐰 BUNNYER</div><div class="carrots">🥕 <b id="score">0</b></div></header>
+    <main>
+      <section class="hud"><div><small>HABITAT LEVEL</small><strong id="level">1 / 5</strong></div><div class="lives" aria-label="Lives"><small>BUNNY LIVES</small><strong id="lives">🐰 🐰 🐰</strong></div><div><small>CARROTS</small><strong>🥕 <b id="score">0</b></strong></div></section>
+      <section class="game-shell"><canvas id="game" width="900" height="650" aria-label="Bunnyer game"></canvas><div class="game-over" id="overlay"><p class="eyebrow">BUNNY HABITAT</p><h1>Hop your bunny home!</h1><p>Use <kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to hop.<br>Avoid the fast forest traffic, ride logs over the pond, and reach a burrow.</p><button id="start">Start hopping <span>→</span></button></div><div class="message" id="message"></div></section>
+      <p class="tip">Tip: Collect carrots for bonus points. You have three bunny lives!</p>
+    </main><script src="bunnyer.js"></script><script src="dpad.js"></script><script src="gate.js"></script>
+  </body>
+</html>

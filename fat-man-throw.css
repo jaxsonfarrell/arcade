@@ -1,0 +1,1 @@
+.flying-burger{position:absolute;z-index:6;font-size:44px;pointer-events:none;transition:left .42s cubic-bezier(.25,.8,.32,1),top .42s cubic-bezier(.25,.8,.32,1),rotate .42s;filter:drop-shadow(0 6px 3px #66333a88)}

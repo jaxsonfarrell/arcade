@@ -1,0 +1,19 @@
+(() => {
+  const style = document.createElement('style');
+  style.textContent = `.arcade-dpad{position:fixed;z-index:30;left:16px;bottom:16px;width:132px;height:132px;opacity:.92;touch-action:none}.arcade-dpad button{position:absolute;width:42px;height:42px;border:2px solid #ffffff77;border-radius:12px;background:#182445dc;color:#fff;font:900 22px Nunito;box-shadow:0 3px 10px #0005;cursor:pointer}.arcade-dpad button:active{background:#c9ff5c;color:#17203a}.arcade-dpad .up{left:45px;top:0}.arcade-dpad .left{left:0;top:45px}.arcade-dpad .down{left:45px;top:45px}.arcade-dpad .right{left:90px;top:45px}@media(min-width:900px){.arcade-dpad{opacity:.7}}`;
+  style.textContent += `.arcade-dpad.xbox-pad{position:relative;left:auto;bottom:auto;translate:none;width:280px;height:176px;margin:22px auto 32px;opacity:1;border-radius:88px;background:linear-gradient(145deg,#f8f8f8,#a7adb7);border:3px solid #fff;box-shadow:0 10px 25px #001f2b99}.arcade-dpad.xbox-pad:after{content:'XBOX';position:absolute;left:135px;top:74px;color:#54606d;font:900 14px Nunito}.arcade-dpad.xbox-pad:before{content:'A  B  X  Y';position:absolute;right:14px;top:58px;border-radius:28px;padding:14px 10px;background:#26303a;color:#c9ff5c;font:900 14px Nunito;letter-spacing:2px}.arcade-dpad.xbox-pad button{width:56px;height:56px;border:0;border-radius:12px;background:#26303a;font-size:27px}.arcade-dpad.xbox-pad .up{left:55px;top:8px}.arcade-dpad.xbox-pad .left{left:8px;top:55px}.arcade-dpad.xbox-pad .down{left:55px;top:55px}.arcade-dpad.xbox-pad .right{left:102px;top:55px}`;
+  style.textContent += `.arcade-dpad.xbox-pad{width:174px;height:174px;margin:22px auto 32px;background:transparent;border:0;border-radius:0;box-shadow:none}.arcade-dpad.xbox-pad:before,.arcade-dpad.xbox-pad:after{display:none}.arcade-dpad.xbox-pad button{width:58px;height:58px;border-radius:8px;background:#202a35;color:#fff;box-shadow:0 5px 10px #001f2b77}.arcade-dpad.xbox-pad button:active{background:#c9ff5c;color:#17203a}.arcade-dpad.xbox-pad .up{left:58px;top:0}.arcade-dpad.xbox-pad .left{left:0;top:58px}.arcade-dpad.xbox-pad .down{left:58px;top:58px}.arcade-dpad.xbox-pad .right{left:116px;top:58px}`;
+  style.textContent += `.arcade-dpad.xbox-pad{width:180px;height:180px}.arcade-dpad.xbox-pad button,.arcade-dpad.xbox-pad .center{width:60px;height:60px;border-radius:0;box-shadow:none}.arcade-dpad.xbox-pad .up{left:60px;top:0;border-radius:14px 14px 3px 3px}.arcade-dpad.xbox-pad .left{left:0;top:60px;border-radius:14px 3px 3px 14px}.arcade-dpad.xbox-pad .center{position:absolute;left:60px;top:60px;background:#202a35}.arcade-dpad.xbox-pad .down{left:60px;top:120px;border-radius:3px 3px 14px 14px}.arcade-dpad.xbox-pad .right{left:120px;top:60px;border-radius:3px 14px 14px 3px}`;
+  document.head.append(style);
+  const pad = document.createElement('div');
+  pad.className = `arcade-dpad${/\/(maze|zombe|bunnyer)(?:\.html)?$/.test(location.pathname) ? ' xbox-pad' : ''}`;
+  pad.setAttribute('aria-label', 'Movement controls');
+  pad.innerHTML = '<button class="up" data-key="ArrowUp" aria-label="Move up">↑</button><button class="left" data-key="ArrowLeft" aria-label="Move left">←</button><span class="center"></span><button class="down" data-key="ArrowDown" aria-label="Move down">↓</button><button class="right" data-key="ArrowRight" aria-label="Move right">→</button>';
+  document.body.append(pad);
+  for (const button of pad.querySelectorAll('button')) {
+    const key = button.dataset.key;
+    const up = () => window.dispatchEvent(new KeyboardEvent('keyup', {key, bubbles:true}));
+    button.addEventListener('pointerdown', event => {event.preventDefault();window.dispatchEvent(new KeyboardEvent('keydown', {key, bubbles:true}))});
+    button.addEventListener('pointerup', up); button.addEventListener('pointerleave', up); button.addEventListener('pointercancel', up);
+  }
+})();
