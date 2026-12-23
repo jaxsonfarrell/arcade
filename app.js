@@ -67,11 +67,6 @@ commentCorner.className = 'comment-corner';
 commentCorner.innerHTML = `<p class="eyebrow">ARCADE CHAT</p><h2>Comment Corner</h2><p>Leave Jaxson an idea or say what game you like!</p><form class="comment-form"><input maxlength="100" aria-label="Your comment" placeholder="Type a comment..." required /><button>Post comment</button></form><div class="comment-list"></div>`;
 document.querySelector('main').append(commentCorner);
 const commentList = commentCorner.querySelector('.comment-list');
-const savedComments = JSON.parse(localStorage.getItem('jaxsons-arcade-comments') || '[]');
-function renderComments(){commentList.innerHTML=savedComments.slice(-5).reverse().map(comment=>`<div class="comment"><small>✦</small>${comment.replace(/[&<>]/g, character=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[character]))}</div>`).join('') || '<div class="comment">Be the first to leave a comment!</div>'}
-commentCorner.querySelector('form').addEventListener('submit', event => {event.preventDefault();const input=commentCorner.querySelector('input');const comment=input.value.trim();if(!comment)return;savedComments.push(comment);localStorage.setItem('jaxsons-arcade-comments',JSON.stringify(savedComments));input.value='';renderComments();showToast('Comment posted!')});
-renderComments();
-
 async function renderSharedComments() {
   try {
     const response = await fetch('/api/comments');
@@ -79,15 +74,20 @@ async function renderSharedComments() {
     if (!response.ok) throw new Error(payload.error || 'Could not load comments');
     commentList.innerHTML = payload.comments.map(({ body }) => `<div class="comment"><small>✦</small>${body.replace(/[&<>]/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[character]))}</div>`).join('') || '<div class="comment">Be the first to leave a comment!</div>';
   } catch {
-    commentList.innerHTML = '<div class="comment">Comments are loading soon!</div>';
+    commentList.textContent = 'Could not load comments. Please try again later.';
   }
 }
 commentCorner.querySelector('form').addEventListener('submit', async event => {
-  event.preventDefault(); event.stopImmediatePropagation();
+  event.preventDefault();
   const input = commentCorner.querySelector('input'); const body = input.value.trim();
   if (!body) return;
-  const response = await fetch('/api/comments', { method: 'POST', headers: {'content-type':'application/json'}, body: JSON.stringify({body}) });
-  if (!response.ok) { showToast('Could not post that comment.'); return; }
-  input.value = ''; showToast('Comment posted for everyone!'); renderSharedComments();
-}, true);
+  const button = commentCorner.querySelector('button');
+  button.disabled = true;
+  try {
+    const response = await fetch('/api/comments', { method: 'POST', headers: {'content-type':'application/json'}, body: JSON.stringify({body}) });
+    if (!response.ok) throw new Error('Could not post that comment.');
+    input.value = ''; showToast('Comment posted for everyone!'); await renderSharedComments();
+  } catch { showToast('Could not post that comment. Please try again.'); }
+  finally { button.disabled = false; }
+});
 renderSharedComments();
