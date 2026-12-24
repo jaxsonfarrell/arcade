@@ -6,6 +6,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="zombe.css" />
+    <link rel="stylesheet" href="zombe-scoreboard.css?v=1" />
   </head>
   <body>
     <header><a href="index.html" class="back">← Arcade</a><div class="logo"><span>🧟</span> ZOMBE</div><button id="pause" aria-label="Pause game">Ⅱ</button></header>
@@ -20,8 +21,16 @@
         <div class="wave-message" id="waveMessage"></div>
       </section>
       <p class="mobile-tip">On a phone: drag on the left side to move, and tap/hold on the right side to blast.</p>
+      <section class="scoreboard" aria-labelledby="scoreboard-title">
+        <h2 id="scoreboard-title">🏆 Zombe Scoreboard</h2>
+        <p>Highest wave reached by each player.</p>
+        <p id="scoreboard-status" role="status">Checking your account…</p>
+        <ol id="scoreboard-list" aria-live="polite"><li class="scoreboard-empty">Loading scores…</li></ol>
+        <p><a href="index.html">Back to the arcade to sign in</a></p>
+      </section>
     </main>
-    <script src="zombe.js?v=2"></script>
+    <script src="zombe-scoreboard.js?v=1"></script>
+    <script src="zombe.js?v=3"></script>
     <script src="dpad.js?v=5"></script>
     <script src="gate.js"></script>
   </body>

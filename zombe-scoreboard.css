@@ -1,0 +1,10 @@
+.scoreboard{margin:22px 22px 155px;padding:22px 26px;border:2px solid #33476a;border-radius:18px;background:#192442;color:#f6f8ff}
+.scoreboard h2{font:700 28px Fredoka,sans-serif;margin:0 0 4px}
+.scoreboard p{color:#cad3ed;font-weight:700;margin:6px 0 14px}
+.scoreboard a{color:#d3ff61}
+.scoreboard ol{display:grid;gap:8px;margin:0;padding-left:32px}
+.scoreboard li{padding:9px 12px;border-radius:10px;background:#263153;font-weight:800}
+.scoreboard li:not(.scoreboard-empty){display:list-item}
+.scoreboard li strong{float:right;color:#d3ff61}
+.scoreboard-empty{list-style:none;margin-left:-32px;color:#cad3ed}
+@media(max-width:600px){.scoreboard{margin:18px 14px 160px;padding:18px}.scoreboard h2{font-size:24px}}

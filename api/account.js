@@ -55,6 +55,13 @@ module.exports = async function handler(req, res) {
     if (req.method !== 'POST') return json(res, 405, { error: 'Method not allowed.' });
     if (!checkOrigin(req)) return json(res, 403, { error: 'Invalid request.' });
     const body = req.body || {};
+    if (body.action === 'zombe-score') {
+      if (!Number.isInteger(body.wave) || body.wave < 1 || body.wave > 20) return json(res, 400, { error: 'Invalid wave.' });
+      const player = await currentPlayer(req);
+      if (!player) return json(res, 401, { error: 'Sign in to save your score.' });
+      await database('rpc/zombe_record_wave', { method: 'POST', body: JSON.stringify({ target_player: player.id, reached_wave: body.wave }) });
+      return json(res, 200, { ok: true });
+    }
     if (body.action === 'visit') {
       const player = await currentPlayer(req);
       if (!player) return json(res, 401, { error: 'Sign in to save history.' });
